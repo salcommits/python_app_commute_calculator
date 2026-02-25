@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Commute Time Results</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="container">
+      <h1>Commute Time Results</h1>
+      <table>
+          <tr>
+              <th>Person Address</th>
+              <th>Commute Time (Minutes)</th>
+          </tr>
+          {% for person_address, commute_time in commute_times.items() %}
+          <tr>
+              <td>{{ person_address }}</td>
+              <td>
+                  {% if commute_time == 'Invalid postcode' %}
+                      {{ commute_time }}
+                  {% else %}
+                      {{ commute_time }} minutes
+                  {% endif %}
+              </td>
+          </tr>
+          {% endfor %}
+      </table>
+      <br>
+        <a href="/">Back to Home</a>
+    </div>
+  </div>
+
+</body>
+</html>

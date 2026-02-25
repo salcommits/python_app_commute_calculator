@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Commute Time Calculator</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="container">
+        <h1>Commute Time Calculator</h1>
+        <form action="/calculate_commute" method="post">
+          <label for="destination_postcode">Destination Address:</label>
+          <input type="text" id="destination_postcode" name="destination_postcode" required>
+          <br><br>
+          <label for="people">List of People and Addresses:</label>
+          <textarea id="people" name="people" rows="4" cols="50" required></textarea>
+          <br><br>
+          <label for="date">Date:</label>
+          <input type="date" id="date" name="date" required>
+          <br><br>
+          <label for="time">Time:</label>
+          <input type="time" id="time" name="time" required>
+          <br><br>
+          <label for="travel_type">Travel Type:</label>
+          <select id="travel_type" name="travel_type">
+              <option value="driving">Driving</option>
+              <option value="transit">Public Transport</option>
+              <option value="walking">Walking</option>
+              <option value="bicycling">Cycling</option>
+          </select>
+          <br><br>
+          <input type="submit" value="Calculate Commute Time">
+          <button type="button" onclick="resetForm()">Reset</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+      function resetForm() {
+          document.getElementById("destination_postcode").value = "";
+          document.getElementById("people").value = "";
+          document.getElementById("date").value = "";
+          document.getElementById("time").value = "";
+          document.getElementById("travel_type").value = "driving";
+      }
+  </script>
+</body>
+</html>
