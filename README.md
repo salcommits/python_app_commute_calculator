@@ -11,7 +11,9 @@ Maps Distance Matrix API.
    - `source .venv/bin/activate`
    - `pip install -r requirements.txt`
 
-2. Set your Google Maps API key in `app.py`.
+2. Put your Google Maps API key in the environment:
+
+   - `export GOOGLE_MAPS_API_KEY=your-key`
 
 ## Run
 

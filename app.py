@@ -9,7 +9,11 @@ app = Flask(__name__)
 def favicon():
     return ''
 
-gmaps = googlemaps.Client(key='')
+api_key = os.environ.get('GOOGLE_MAPS_API_KEY')
+if not api_key:
+    raise RuntimeError('Set GOOGLE_MAPS_API_KEY before starting the app.')
+
+gmaps = googlemaps.Client(key=api_key)
 
 @app.route('/', methods=['GET'])
 def index():
